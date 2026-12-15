@@ -1726,7 +1726,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ccd53c6831bd7c98641a02d559fe54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  lookSpeed: {x: 100, y: 100}
+  lookSpeed: {x: 110, y: 125}
+  lookLerpSpeed: {x: 9, y: 5}
 --- !u!1001 &872008829031407301
 PrefabInstance:
   m_ObjectHideFlags: 0

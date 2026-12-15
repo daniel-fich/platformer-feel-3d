@@ -13,7 +13,7 @@ It's recommended and intended to play with a controller.
 Technical
 - The jump is split up into three parts: upward, top, downward. Each can be...
 ### Camera
-- Is moved around the player with R-stick or the mouse.
+- Is moved (smoothly) around the player with R-stick or the mouse.
 - Follows the player smoothly.
 - Doesn't follow the player up when they jump. It only moves up when the player lands on a platform.
 
