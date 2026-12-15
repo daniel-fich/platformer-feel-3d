@@ -1,0 +1,58 @@
+/*
+    private void HandleGroundTraverse(Vector3 inputDirection)
+    {
+        float acceleration = groundAcceleration;
+        float deceleration = groundDeceleration;
+        
+        Vector3 targetTraverseVelocity = inputDirection * traverseSpeed;
+
+        Vector3 deltaLinearVelocity =
+            new Vector3(
+                TraverseAxisTmp(_rigidbody.linearVelocity.x, targetTraverseVelocity.x, acceleration, deceleration), 
+                0f,
+                TraverseAxisTmp(_rigidbody.linearVelocity.z, targetTraverseVelocity.z, acceleration, deceleration));
+        
+        //Vector3 newLinearVelocity = _rigidbody.linearVelocity;
+        
+        //newLinearVelocity.x += Utility.MoveTowardsDelta(newLinearVelocity.x, targetTraverseVelocity.x, deltaVelocityX); //targetTraverseVelocity.x;
+        //newLinearVelocity.z = targetTraverseVelocity.z;
+        
+        //newLinearVelocity.x += TraverseAxisTmp(_rigidbody.linearVelocity.x, targetTraverseVelocity.x, acceleration, deceleration);
+        //newLinearVelocity.z += TraverseAxisTmp(_rigidbody.linearVelocity.z, targetTraverseVelocity.z, acceleration, deceleration);
+        _rigidbody.linearVelocity += deltaLinearVelocity;
+        //_rigidbody.AddForce();
+
+        //_modelTargetLookDirection = deltaLinearVelocity;
+    }
+        //float currentVelocityYaw = Quaternion.LookRotation(_rigidbody.linearVelocity).eulerAngles.y; // TODO: remove eulerAngles.y
+        //float targetVelocityYaw = Quaternion.LookRotation(inputDirection).eulerAngles.y; // TODO: remove eulerAngles.y
+        //float newVelocityYaw = 0;
+        //Vector3 newVelocity = newVelocityRotation * transform.forward * targetVelocityMagnitude;
+    /*/
+    
+    //private float _velocityMagnitude;
+    //private float _velocityYaw;
+    
+    /*
+            else if (Mathf.Abs(targetVelocity) < Mathf.Abs(currentVelocity))
+            {
+                print($"acc: {currentVelocity:2f}, {targetVelocity:2f}");
+            }
+             */
+
+//_model.transform.LookAt(transform.position + lookDirection);
+
+    private float TraverseAxisTmp(float currentVelocity, float targetVelocity, float acceleration, float deceleration)
+    {
+        if (currentVelocity != 0 && targetVelocity != 0 && !Utility.IsEqualSigns(currentVelocity, targetVelocity))
+        {
+            targetVelocity = 0;
+        }
+
+        if (Mathf.Abs(currentVelocity) < Mathf.Abs(targetVelocity))
+        {
+            acceleration = deceleration;
+        }
+        
+        return Utility.MoveTowardsDelta(currentVelocity, targetVelocity, acceleration * Time.deltaTime); // TODO: make it into fixed delta time
+    }
