@@ -6,6 +6,7 @@ using UnityEngine.XR;
 public class Player : MonoBehaviour
 {
     public Vector3 GroundPosition { get ; private set; }
+    public bool IsGrounded => _groundDetector.IsGrounded;
     
     [Header("Jump physics")]
     public float upwardGravityMultiplier = 1f;
@@ -68,6 +69,8 @@ public class Player : MonoBehaviour
         
         Debug.Assert(!_rigidbody.useGravity, "Use gravity should be false");
     }
+    
+    
     
     private void HandleJumpInput()
     {
@@ -222,7 +225,7 @@ public class Player : MonoBehaviour
 
     private void UpdateGroundPosition()
     {
-        if (!_groundDetector.IsGrounded || _isJumpingUpward) return;
+        if (!IsGrounded || _isJumpingUpward) return;
 
         GroundPosition = transform.position;
     }

@@ -9,6 +9,12 @@ public class CameraPlayerTrackingTarget : MonoBehaviour
     [Header("Settings")]
     public Vector3 playerOffset;
     public float verticalLerpSpeed = 10;
+
+    public float verticalRangeMin;
+    public float verticalRangeMax;
+    
+    //private float _currentHorizontalTarget;
+    private float _currentVerticalTarget;
     
     private void Awake()
     {
@@ -21,9 +27,34 @@ public class CameraPlayerTrackingTarget : MonoBehaviour
         horizontalPosition.y = 0f;
         return horizontalPosition;
     }
+
+    private void UpdateCurrentVerticalTarget()
+    {
+        float minPosY = player.GroundPosition.y + verticalRangeMin;
+        float maxPosY = player.GroundPosition.y + verticalRangeMax;
+        
+        if (player.IsGrounded)
+        {
+            _currentVerticalTarget = player.GroundPosition.y;
+        }
+        else if (player.transform.position.y <= minPosY)
+        {
+            float delta = player.transform.position.y - minPosY;
+            _currentVerticalTarget = player.GroundPosition.y + delta;
+        }
+        else if (maxPosY <= player.transform.position.y)
+        {
+            float delta = player.transform.position.y - maxPosY;
+            _currentVerticalTarget = player.GroundPosition.y + delta;
+        }
+    }
     private Vector3 GetVerticalPosition()
     {
-        float verticalPositionY = Mathf.Lerp(transform.position.y, player.GroundPosition.y + playerOffset.y,
+        UpdateCurrentVerticalTarget();
+        
+        float targetPositionY = _currentVerticalTarget + playerOffset.y;
+        
+        float verticalPositionY = Mathf.Lerp(transform.position.y, targetPositionY,
             Time.deltaTime * verticalLerpSpeed);
         
         return new Vector3(0f, verticalPositionY, 0f);
