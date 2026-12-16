@@ -5,9 +5,14 @@ using UnityEngine.InputSystem;
 
 public class CinemachineController : MonoBehaviour
 {
+    [Header("Required references")]
+    public CameraPlayerTrackingTarget cameraPlayerTrackingTarget; // represents the camera center point
+    
+    [Header("Settings")]
     public Vector2 lookSpeed = Vector2.one * 100;
     public Vector2 lookLerpSpeed = new Vector2(10, 5);
-
+    public Vector2 lookMovementInfluence = new Vector2(350, 0);
+    
     private Vector2 _targetLookValue;
     private InputAction _lookAction;
     private CinemachineOrbitalFollow _orbitalFollow;
@@ -24,21 +29,39 @@ public class CinemachineController : MonoBehaviour
     {
         return new Vector2(_orbitalFollow.HorizontalAxis.Value, _orbitalFollow.VerticalAxis.Value);
     }
-    
-    private void Update()
-    {
-        Vector2 lookDelta = _lookAction.ReadValue<Vector2>() * lookSpeed;
 
+    private void TurnCameraLook(Vector2 lookDelta)
+    {
         Vector2 verticalValueRange = _orbitalFollow.VerticalAxis.Range;
         
         _targetLookValue += lookDelta * Time.deltaTime;
         _targetLookValue.y = Mathf.Clamp(_targetLookValue.y, verticalValueRange.x, verticalValueRange.y);
-        //Vector2 currentLookValue = GetCurrentLookValue();
-        //Vector2 newLookValue = Vector2.Lerp(currentLookValue, _targetLookValue, Time.deltaTime * lookLerpSpeed);
 
         _orbitalFollow.HorizontalAxis.Value = Mathf.LerpAngle(_orbitalFollow.HorizontalAxis.Value, _targetLookValue.x,
             Time.deltaTime * lookLerpSpeed.x);
         _orbitalFollow.VerticalAxis.Value = Mathf.Lerp(_orbitalFollow.VerticalAxis.Value, _targetLookValue.y,
             Time.deltaTime * lookLerpSpeed.y);
+    }
+
+    // Turns the camera according to how the cameraPlayerTrackingTarget moves, perpendicular to the camera.
+    // Since the cameraPlayerTrackingTarget follows the player it can also be understood as the player movement.
+    private void UpdateCameraLook()
+    {
+        // It takes the position delta that cameraPlayerTrackingTarget has moved by in the last frame
+        Vector3 delta = cameraPlayerTrackingTarget.transform.position - cameraPlayerTrackingTarget.PreviousFamePosition;
+        // Aligns the delta with the camera (the x-axis is side to side, the y-axis is up and down,
+        // the z-axis is ignored)
+        Vector3 localDelta = transform.InverseTransformDirection(delta);
+        Vector2 lookDelta = localDelta * lookMovementInfluence;
+        TurnCameraLook(lookDelta);
+        
+        if (localDelta != Vector3.zero) print($"{localDelta}");
+    }
+    
+    private void Update()
+    {
+        Vector2 lookDelta = _lookAction.ReadValue<Vector2>() * lookSpeed;
+        TurnCameraLook(lookDelta);
+        UpdateCameraLook();
     }
 }

@@ -3,11 +3,14 @@ using UnityEngine;
 
 public class CameraPlayerTrackingTarget : MonoBehaviour
 {
+    public Vector3 PreviousFamePosition { get; private set; }
+    
     [Header("Required references")]
     public Player player;
 
     [Header("Settings")]
     public Vector3 playerOffset;
+    public float horizontalLerpSpeed = 10;
     public float verticalLerpSpeed = 10;
 
     public float verticalRangeMin;
@@ -23,7 +26,11 @@ public class CameraPlayerTrackingTarget : MonoBehaviour
 
     private Vector3 GetHorizontalPosition()
     {
-        Vector3 horizontalPosition = player.transform.position + playerOffset;
+        Vector3 targetHorizontalPosition = player.transform.position + playerOffset;
+
+        Vector3 horizontalPosition = Vector3.Lerp(transform.position, targetHorizontalPosition,
+            Time.deltaTime * horizontalLerpSpeed);
+        
         horizontalPosition.y = 0f;
         return horizontalPosition;
     }
@@ -64,6 +71,7 @@ public class CameraPlayerTrackingTarget : MonoBehaviour
     {
         Vector3 targetPosition = GetHorizontalPosition() + GetVerticalPosition();
 
+        PreviousFamePosition = transform.position;
         transform.position = targetPosition;
     }
 }

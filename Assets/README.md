@@ -1,4 +1,8 @@
 # Project Platformer Feel
+A project that focuses on making a very responsive 3D-platformer player and camera controller. Based on observations of Super Mario Oddyssey and assumptions of how it is implemented.
+
+Mostly written by me. A couple assets like Cinemachine is used.
+
 It's recommended and intended to play with a controller.
 
 ## Features
@@ -13,7 +17,9 @@ It's recommended and intended to play with a controller.
 Technical
 - The jump is split up into three parts: upward, top, downward. Each can be...
 ### Camera
-- Is moved (smoothly) around the player with R-stick or the mouse.
+- Is manually turned (smoothly) around the player with R-stick or the mouse.
+- It's automatically turned to horizontal perpendicular player movement.
+  - When the player moves perpendicular to the camera, the camera turns with them a little bit.
 - Follows the player smoothly.
 - Doesn't follow the player up when they jump. It only moves up when the player lands on a platform. (Unless the player moves out of the vertical ground range, then it follows them a little bit).
 
