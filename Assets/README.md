@@ -15,7 +15,7 @@ Technical
 ### Camera
 - Is moved (smoothly) around the player with R-stick or the mouse.
 - Follows the player smoothly.
-- Doesn't follow the player up when they jump. It only moves up when the player lands on a platform.
+- Doesn't follow the player up when they jump. It only moves up when the player lands on a platform. (Unless the player moves out of the vertical ground range, then it follows them a little bit).
 
 ## Missing
 - Camera collision avoidance
