@@ -46,6 +46,7 @@ public class Player : MonoBehaviour
     private float _jumpPosY;
     private float _debugMaxJumpPosY;
 
+    private Vector3 _currentHorizontalVelocity;
     private Vector3 _modelTargetLookDirection;
     private Vector3 _lookDirection;
     
@@ -65,6 +66,7 @@ public class Player : MonoBehaviour
         Debug.Assert(_jumpBufferTimer != null, "No jump buffer timer.");
         Debug.Assert(_camera != null, "No camera.");
 
+        _currentHorizontalVelocity = _rigidbody.linearVelocity;
         _gravityMultiplier = downwardGravityMultiplier;
         _lookDirection = transform.forward;
         
@@ -181,9 +183,23 @@ public class Player : MonoBehaviour
         
         return Mathf.MoveTowards(currentVelocity, targetVelocity, acceleration * Time.fixedDeltaTime);
     }
+
+    private void UpdateCurrentHorizontalVelocity()
+    {
+        _currentHorizontalVelocity = _rigidbody.linearVelocity;
+        _currentHorizontalVelocity.y = 0f;
+    }
+
+    private void ApplyCurrentHorizontalVelocity()
+    {
+        _rigidbody.linearVelocity = new Vector3(_currentHorizontalVelocity.x, _rigidbody.linearVelocity.y,
+            _currentHorizontalVelocity.z);
+    }
     
     private void HandleTraverse(Vector3 inputDirection, float acceleration, float deceleration)
     {
+        ApplyCurrentHorizontalVelocity();
+        
         Vector3 currentTraverseVelocity = _rigidbody.linearVelocity;
         currentTraverseVelocity.y = 0f;
         
@@ -215,7 +231,7 @@ public class Player : MonoBehaviour
         newVelocity.y = _rigidbody.linearVelocity.y;
 
         _rigidbody.linearVelocity = newVelocity;
-        
+        UpdateCurrentHorizontalVelocity();
     }
     //*/
 
@@ -257,7 +273,7 @@ public class Player : MonoBehaviour
         if (_isJumpingUpward && (_rigidbody.linearVelocity.y < topSpeed || topDistY <= jumpDistY))
         {
             EnterJumpTop();
-            if (topDistY <= jumpDistY) print("Max reached");
+            //if (topDistY <= jumpDistY) print("Max reached");
         }
         if (_isJumping && _rigidbody.linearVelocity.y < -topSpeed)
         {
