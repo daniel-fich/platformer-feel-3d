@@ -607,9 +607,11 @@ MonoBehaviour:
   minTopDistY: 0.7
   topDistY: 2.6
   jumpInputBufferTime: 0.1
-  traverseSpeed: 7
-  groundAcceleration: 5
+  groundAcceleration: 20
   groundDeceleration: 70
+  aerialAcceleration: 10
+  aerialDeceleration: 20
+  traverseSpeed: 7
   traverseRotationSpeed: 2
   modelLookTurnSpeed: 15
 --- !u!114 &6137819243895593571
