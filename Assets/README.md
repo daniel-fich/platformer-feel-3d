@@ -36,6 +36,9 @@ Technical
   - When the player moves perpendicular to the camera, the camera turns with them a little bit.
 - Follows the player smoothly.
 - Doesn't follow the player up when they jump. It only moves up when the player lands on a platform. (Unless the player moves out of the vertical ground range, then it follows them a little bit).
+- Avoids collisions
+  - Let's objects go inbetween the player and camera.
+  - On collision: the camera will be pulled forward, until there are no more collisions between the player and camera.
 
 ## Notes
 Camera collision avoidance not implemented because
@@ -45,3 +48,6 @@ Camera collision avoidance not implemented because
 - `CinemachineDeoccluder`
   - Doesn't let the camera go behind objects (Not what I want)
   - Pulls the camera forward on collision/occlusion
+- My `CustomCinemachineDecollider`
+  - Let's the camera go behind objects
+  - Pulls the camera forward on collision
