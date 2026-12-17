@@ -69,3 +69,26 @@
             modelLookTurnSpeed * Time.deltaTime
         );
     }
+    
+    private Vector3 GetCameraCorner(float x, float y)
+        {
+            return camera.ViewportToWorldPoint(new Vector3(x, y, camera.nearClipPlane));
+        }
+    
+        private Vector3[] GetCameraCorners()
+        {
+            return new[]
+            {
+                GetCameraCorner(0f, 0f),
+                GetCameraCorner(1f, 0f),
+                GetCameraCorner(0f, 1f),
+                GetCameraCorner(1f, 1f),
+            };
+        }
+        
+        //Gizmos.DrawLine(transform.position, _cinemachineController.trackingTarget.transform.position);
+        
+        foreach (Vector3 corner in GetCameraCorners())
+        {
+            //Gizmos.DrawLine(corner, _cinemachineController.trackingTarget.transform.position);
+        }

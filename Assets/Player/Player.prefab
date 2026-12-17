@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3064224980811691801}
   - component: {fileID: 5254659882170797172}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,7 +47,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20540efcbc1d4b7dcb9e754b6595cbff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ModelRotator
-  player: {fileID: 9092639845385886681}
   modelLookTurnSpeed: 15
 --- !u!1 &1428543105339801160
 GameObject:
@@ -60,7 +59,7 @@ GameObject:
   - component: {fileID: 7592951577581498120}
   - component: {fileID: 1963733433313975}
   - component: {fileID: 4961379052346779786}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -151,7 +150,7 @@ GameObject:
   - component: {fileID: 4413595023985580180}
   - component: {fileID: 5556789729836790596}
   - component: {fileID: 5684451122602825821}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CylinderCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -263,7 +262,7 @@ GameObject:
   - component: {fileID: 4478217424770247591}
   - component: {fileID: 1019181885595152416}
   - component: {fileID: 8954347189928922991}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -356,7 +355,7 @@ GameObject:
   - component: {fileID: 1357686607334854932}
   - component: {fileID: 4549357068540718146}
   - component: {fileID: 8149156173803794463}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GroundDetector
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -506,7 +505,7 @@ GameObject:
   - component: {fileID: 2606065846509589516}
   - component: {fileID: 5797250410764012632}
   - component: {fileID: 9192221248269235279}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -599,7 +598,7 @@ GameObject:
   - component: {fileID: 9092639845385886681}
   - component: {fileID: 6137819243895593571}
   - component: {fileID: 1529648317685619170}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7230469676339547801}
   - component: {fileID: 1881296782117495707}
   - component: {fileID: 2553672105067258837}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Coin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -79,7 +79,7 @@ GameObject:
   - component: {fileID: 411626988770451846}
   - component: {fileID: 5088563160963494087}
   - component: {fileID: 4393903519127092656}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}

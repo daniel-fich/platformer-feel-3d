@@ -2,11 +2,12 @@ using System;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class CinemachineController : MonoBehaviour
 {
     [Header("Required references")]
-    public CameraPlayerTrackingTarget cameraPlayerTrackingTarget; // represents the camera center point
+    public CameraPlayerTrackingTarget trackingTarget;
     
     [Header("Settings")]
     public Vector2 lookSpeed = Vector2.one * 100;
@@ -52,7 +53,7 @@ public class CinemachineController : MonoBehaviour
     private void UpdateCameraLook()
     {
         // It takes the position delta that cameraPlayerTrackingTarget has moved by in the last frame
-        Vector3 delta = cameraPlayerTrackingTarget.transform.position - cameraPlayerTrackingTarget.PreviousFamePosition;
+        Vector3 delta = trackingTarget.transform.position - trackingTarget.PreviousFamePosition;
         // Aligns the delta with the camera (the x-axis is side to side, the y-axis is up and down,
         // the z-axis is ignored)
         Vector3 localDelta = transform.InverseTransformDirection(delta);
@@ -65,9 +66,13 @@ public class CinemachineController : MonoBehaviour
     {
         max = Mathf.Clamp(max, minDistance, float.PositiveInfinity);
         
-        float distance = Vector3.Distance(cameraPlayerTrackingTarget.transform.position, transform.position);
+        float distance = Vector3.Distance(trackingTarget.transform.position, transform.position);
         distance /= _orbitalFollow.RadialAxis.Value;
-        if (distance <= max) return;
+        if (distance <= max)
+        {
+            _orbitalFollow.RadialAxis.Value = 1f;
+            return;
+        }
         
         _orbitalFollow.RadialAxis.Value = max / distance;
     }
