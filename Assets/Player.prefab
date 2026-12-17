@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3064224980811691801}
+  - component: {fileID: 5254659882170797172}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -34,6 +35,20 @@ Transform:
   - {fileID: 2606065846509589516}
   m_Father: {fileID: 7776873775886329648}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5254659882170797172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 839842312380329985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20540efcbc1d4b7dcb9e754b6595cbff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModelRotator
+  player: {fileID: 9092639845385886681}
+  modelLookTurnSpeed: 15
 --- !u!1 &1428543105339801160
 GameObject:
   m_ObjectHideFlags: 0

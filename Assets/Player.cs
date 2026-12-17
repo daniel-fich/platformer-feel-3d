@@ -8,6 +8,7 @@ public class Player : MonoBehaviour
     public Vector3 GroundPosition { get ; private set; }
     //public bool IsGrounded => _groundDetector.IsGrounded;
     public bool IsGrounded { get ; private set; }
+    public Vector3 LookDirection { get; private set; }
     
     [Header("Jump physics")]
     public float upwardGravityMultiplier = 1f;
@@ -56,7 +57,6 @@ public class Player : MonoBehaviour
 
     private Vector3 _currentHorizontalVelocity;
     private Vector3 _modelTargetLookDirection;
-    private Vector3 _lookDirection;
     
     private void Awake()
     {
@@ -76,7 +76,7 @@ public class Player : MonoBehaviour
 
         _currentHorizontalVelocity = _rigidbody.linearVelocity;
         _gravityMultiplier = downwardGravityMultiplier;
-        _lookDirection = transform.forward;
+        LookDirection = transform.forward;
         
         Debug.Assert(!_rigidbody.useGravity, "Use gravity should be false");
     }
@@ -162,19 +162,7 @@ public class Player : MonoBehaviour
         
         //if (lookDirection.sqrMagnitude < 0.01f) return;
         if (lookDirection.magnitude < 0.01f) return;
-        _lookDirection = lookDirection;
-    }
-    
-    private void HandleModelLook()
-    {
-        if (_modelTargetLookDirection.sqrMagnitude < 0.01f) return;
-        
-        Quaternion targetRotation = Quaternion.LookRotation(_modelTargetLookDirection);
-        _model.transform.rotation = Quaternion.Slerp(
-            _model.transform.rotation,
-            targetRotation,
-            modelLookTurnSpeed * Time.deltaTime
-        );
+        LookDirection = lookDirection;
     }
     
     private float TraverseAxisTowards(float currentVelocity, float targetVelocity, float acceleration, float deceleration)
@@ -236,7 +224,7 @@ public class Player : MonoBehaviour
         currentTraverseVelocity.y = 0f;
         
         float currentVelocityMagnitude = currentTraverseVelocity.magnitude;
-        Quaternion currentVelocityRotation = Quaternion.LookRotation(_lookDirection);
+        Quaternion currentVelocityRotation = Quaternion.LookRotation(LookDirection);
         if (MinTraverseSpeed < currentVelocityMagnitude)
         {
             currentVelocityRotation = Quaternion.LookRotation(currentTraverseVelocity);
@@ -282,8 +270,6 @@ public class Player : MonoBehaviour
     
     private void Update()
     {
-        HandleModelLook();
-        
         HandleJumpInput();
 
         if (_resetCameraAction.WasPressedThisFrame())

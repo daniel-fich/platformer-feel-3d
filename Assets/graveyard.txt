@@ -56,3 +56,16 @@
         
         return Utility.MoveTowardsDelta(currentVelocity, targetVelocity, acceleration * Time.deltaTime); // TODO: make it into fixed delta time
     }
+    
+    
+    private void HandleModelLook()
+    {
+        if (_modelTargetLookDirection.sqrMagnitude < 0.01f) return;
+        
+        Quaternion targetRotation = Quaternion.LookRotation(_modelTargetLookDirection);
+        _model.transform.rotation = Quaternion.Slerp(
+            _model.transform.rotation,
+            targetRotation,
+            modelLookTurnSpeed * Time.deltaTime
+        );
+    }
