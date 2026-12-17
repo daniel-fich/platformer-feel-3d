@@ -54,8 +54,6 @@ public class CinemachineController : MonoBehaviour
         Vector3 localDelta = transform.InverseTransformDirection(delta);
         Vector2 lookDelta = localDelta * lookMovementInfluence;
         TurnCameraLook(lookDelta);
-        
-        if (localDelta != Vector3.zero) print($"{localDelta}");
     }
     
     private void Update()

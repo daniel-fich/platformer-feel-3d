@@ -1,5 +1,5 @@
 # Project Platformer Feel
-A project that focuses on making a very responsive 3D-platformer player and camera controller. Based on observations of Super Mario Oddyssey and assumptions of how it is implemented.
+A project that focuses on making a very responsive 3D-platformer player and camera controller. In other words: it focuses only on game feel without juice. Based on observations of Super Mario Oddyssey and assumptions of how it is implemented.
 
 Mostly written by me. A couple assets like Cinemachine is used.
 

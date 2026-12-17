@@ -307,5 +307,7 @@ public class Player : MonoBehaviour
         _rigidbody.AddForce(Physics.gravity * _gravityMultiplier);
 
         _debugMaxJumpPosY = Mathf.Max(_debugMaxJumpPosY, transform.position.y);
+        
+        if (transform.position.y < -10) GameManager.Instance.Die();
     }
 }
