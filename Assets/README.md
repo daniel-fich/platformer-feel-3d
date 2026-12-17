@@ -24,9 +24,12 @@ All the code is written by me. Various documentation, forum posts and YouTube tu
 ## Features
 ### Player
 - The player runs with L-stick or WASD
-- The run (also called traverse) has acceleration and deceleration. It will maintain the speed when turning without stopping.
+- The run (also called ground traverse) has acceleration and deceleration. It will maintain the speed when turning without stopping.
+- Moving during a jump (aireal traverse) works differently than the ground traverse in terms of acceleration and deceleration.
 - Jump height is dependent on button held down.
 - The player model will turn according to movement direction.
+- Jump buffering: Pressing jump slightly before landing will still cause a jump
+- Coyote time: Jumping slightly after leaving a platform is possible
 
 Technical
 - The jump is split up into three parts: upward, top, downward. Each can be...
