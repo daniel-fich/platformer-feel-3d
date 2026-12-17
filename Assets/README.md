@@ -1,13 +1,27 @@
 # Project Platformer Feel
-A project that focuses on making a very responsive 3D-platformer player and camera controller. In other words: it focuses only on game feel without juice. Based on observations of Super Mario Oddyssey and assumptions of how it is implemented.
+By Daniel Fich
 
-Mostly written by me. A couple assets like Cinemachine is used.
+A project / tech-showcase that focuses on making a very responsive 3D-platformer player- and camera controller. In other words: it focuses only on game feel without juice. Based on observations of Super Mario Oddyssey and assumptions of how parts of it is implemented.
 
 It's recommended and intended to play with a controller.
 
+This project is not intended to be a game. However, there are also coins to collect. A win screen will appear when they are all collected.
+
+Project is played from `Main.unity` scene.
+
+## Assets used
+The project is very code heavy and uses few outside libraries. The following libraries etc. were used.
+- Cinemachine
+- TextMeshPro
+- InputSystem
+
+All the code is written by me. Various documentation, forum posts and YouTube tutorials have been supportive, but no major code blocks have been copied in. The following folders contains code I have written:
+- Camera
+- Player
+- Misc
+- Utility
+
 ## Features
-
-
 ### Player
 - The player runs with L-stick or WASD
 - The run (also called traverse) has acceleration and deceleration. It will maintain the speed when turning without stopping.
