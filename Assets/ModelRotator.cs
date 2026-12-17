@@ -9,7 +9,7 @@ public class ModelRotator : MonoBehaviour
     private Player _player;
 
     private Quaternion _lookRotation;
-    private Quaternion _tiltRotation;
+    //private Quaternion _tiltRotation;
 
     private void Awake()
     {
@@ -26,17 +26,19 @@ public class ModelRotator : MonoBehaviour
         _lookRotation = Quaternion.Slerp(_lookRotation, targetLookRotation, modelLookTurnSpeed * Time.deltaTime);
     }
 
+    /*
     private void UpdateTiltRotation()
     {
         //_tiltRotation = Quaternion.Euler(_tiltRotation.eulerAngles.x, _tiltRotation.eulerAngles.y,
         //    _tiltRotation.eulerAngles.z + Time.deltaTime * 100);
     }
+    */
     
     private void Update()
     {
         UpdateLookRotation();
-        UpdateTiltRotation();
+        //UpdateTiltRotation();
         
-        transform.rotation = _lookRotation * _tiltRotation;
+        transform.rotation = _lookRotation;
     }
 }
