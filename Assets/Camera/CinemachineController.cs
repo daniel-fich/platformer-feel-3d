@@ -12,10 +12,13 @@ public class CinemachineController : MonoBehaviour
     public Vector2 lookSpeed = Vector2.one * 100;
     public Vector2 lookLerpSpeed = new Vector2(10, 5);
     public Vector2 lookMovementInfluence = new Vector2(350, 0);
+    public float minDistance = 1.1f;
+    public float maxDistance = float.PositiveInfinity;
     
     private Vector2 _targetLookValue;
     private InputAction _lookAction;
     private CinemachineOrbitalFollow _orbitalFollow;
+    private CinemachineCamera _cinemachineCamera;
 
     private void Awake()
     {
@@ -23,6 +26,7 @@ public class CinemachineController : MonoBehaviour
         _orbitalFollow = GetComponent<CinemachineOrbitalFollow>();
         _targetLookValue = GetCurrentLookValue();
         Debug.Assert(_orbitalFollow != null, "No orbital follow.");
+        _cinemachineCamera = GetComponent<CinemachineCamera>();
     }
 
     private Vector2 GetCurrentLookValue()
@@ -56,10 +60,23 @@ public class CinemachineController : MonoBehaviour
         TurnCameraLook(lookDelta);
     }
     
+    // Hacky solution. It only clamps the distance approximately (and inefficiently)
+    private void ClampDistance(float max)
+    {
+        max = Mathf.Clamp(max, minDistance, float.PositiveInfinity);
+        
+        float distance = Vector3.Distance(cameraPlayerTrackingTarget.transform.position, transform.position);
+        distance /= _orbitalFollow.RadialAxis.Value;
+        if (distance <= max) return;
+        
+        _orbitalFollow.RadialAxis.Value = max / distance;
+    }
+    
     private void Update()
     {
         Vector2 lookDelta = _lookAction.ReadValue<Vector2>() * lookSpeed;
         TurnCameraLook(lookDelta);
         UpdateCameraLook();
+        ClampDistance(maxDistance);
     }
 }

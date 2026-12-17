@@ -37,7 +37,11 @@ Technical
 - Follows the player smoothly.
 - Doesn't follow the player up when they jump. It only moves up when the player lands on a platform. (Unless the player moves out of the vertical ground range, then it follows them a little bit).
 
-## Missing
-- Camera collision avoidance
-- The mouse camera movement is currently too fast
-
+## Notes
+Camera collision avoidance not implemented because
+- `CinemachineDecollider`
+  - Let's the camera go behind objects
+  - Pulls the camera to the side on collision (Not what I want)
+- `CinemachineDeoccluder`
+  - Doesn't let the camera go behind objects (Not what I want)
+  - Pulls the camera forward on collision/occlusion
