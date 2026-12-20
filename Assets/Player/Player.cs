@@ -23,11 +23,14 @@ public class Player : MonoBehaviour
     
     public float jumpInputBufferTime = .1f;
     
-    [Header("Traverse acceleration settings")]
+    [Header("Ground traverse acceleration settings")]
     public float groundAcceleration = 20;
     public float groundDeceleration = 70;
+    [Header("Aerial traverse acceleration settings")]
+    public float jumpAcceleration = 5;
     public float aerialAcceleration = 5;
-    public float aerialDeceleration = 50;
+    public float aerialPassiveDeceleration = 50;
+    public float aerialActiveDeceleration = 50;
     
     [Header("Traverse settings")]
     public float traverseSpeed = 7;
@@ -166,16 +169,22 @@ public class Player : MonoBehaviour
         LookDirection = lookDirection;
     }
     
-    private float TraverseAxisTowards(float currentVelocity, float targetVelocity, float acceleration, float deceleration)
+    private float TraverseAxisTowards(float currentVelocity, float targetVelocity, float acceleration, float passiveDeceleration, float activeDeceleration)
     {
+        bool isActiveDeceleration = false;
         if (currentVelocity != 0 && targetVelocity != 0 && !Utility.IsEqualSigns(currentVelocity, targetVelocity))
         {
             targetVelocity = 0;
+            isActiveDeceleration = true;
         }
 
         if (Mathf.Abs(targetVelocity) < Mathf.Abs(currentVelocity))
         {
-            acceleration = deceleration;
+            acceleration = passiveDeceleration;
+            if (isActiveDeceleration) acceleration = activeDeceleration;
+            //print("active deceleration");
+            //if (0.1f < Mathf.Abs(targetVelocity - currentVelocity))
+            //else print("pasive deceleration");
         }
         
         return Mathf.MoveTowards(currentVelocity, targetVelocity, acceleration * Time.fixedDeltaTime);
@@ -196,16 +205,16 @@ public class Player : MonoBehaviour
     }
     
     // Linear velocity will accelerate/decelerate when turning. (Doesn't maintain linear velocity when turning.)
-    private void HandleAerialTraverse(Vector3 inputDirection, float acceleration, float deceleration)
+    private void HandleAerialTraverse(Vector3 inputDirection, float acceleration, float passiveDeceleration, float activeDeceleration)
     {
         ApplyCurrentHorizontalVelocity();
         Vector3 targetTraverseVelocity = inputDirection * traverseSpeed;
 
         Vector3 newVelocity =
             new Vector3(
-                TraverseAxisTowards(_rigidbody.linearVelocity.x, targetTraverseVelocity.x, acceleration, deceleration),
+                TraverseAxisTowards(_rigidbody.linearVelocity.x, targetTraverseVelocity.x, acceleration, passiveDeceleration, activeDeceleration),
                 _rigidbody.linearVelocity.y,
-                TraverseAxisTowards(_rigidbody.linearVelocity.z, targetTraverseVelocity.z, acceleration, deceleration));
+                TraverseAxisTowards(_rigidbody.linearVelocity.z, targetTraverseVelocity.z, acceleration, passiveDeceleration, activeDeceleration));
 
         UpdateLookDirection(newVelocity);
         
@@ -215,7 +224,10 @@ public class Player : MonoBehaviour
     
     private void HandleAerialTraverse(Vector3 inputDirection)
     {
-        HandleAerialTraverse(inputDirection, aerialAcceleration, aerialDeceleration);
+        float acceleration = aerialAcceleration;
+        if (_isJumpingUpward) acceleration = jumpAcceleration;
+        
+        HandleAerialTraverse(inputDirection, acceleration, aerialPassiveDeceleration, aerialActiveDeceleration);
     }
     
     // Maintains linear velocity when turning
@@ -245,7 +257,7 @@ public class Player : MonoBehaviour
         }
 
         float newVelocityMagnitude =
-            TraverseAxisTowards(currentVelocityMagnitude, targetVelocityMagnitude, acceleration, deceleration);
+            TraverseAxisTowards(currentVelocityMagnitude, targetVelocityMagnitude, acceleration, deceleration, deceleration);
         Quaternion newVelocityRotation = Quaternion.RotateTowards(currentVelocityRotation, targetVelocityRotation,
             traverseTurnSpeed * 360 * Time.fixedDeltaTime);
 
@@ -260,6 +272,7 @@ public class Player : MonoBehaviour
     private void HandleGroundTraverse(Vector3 inputDirection)
     {
         HandleGroundTraverse(inputDirection, groundAcceleration, groundDeceleration);
+        //HandleAerialTraverse(inputDirection);
     }
 
     private void UpdateGroundPosition()

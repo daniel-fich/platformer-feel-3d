@@ -35,6 +35,7 @@ Tutorials used for implementing transparent player silhuette when player is behi
 - The player runs with L-stick or WASD. And jumps with `cross`/`B`/`A` or `circle`/`A`/`B` (`Playstation`/`Switch`/`Xbox`) or SPACE.
 - The run (also called ground traverse) has acceleration and deceleration. It will maintain the speed when turning without stopping.
 - Moving during a jump (aireal traverse) works differently than the ground traverse in terms of acceleration and deceleration.
+- Aireal acceleration is higher at the start of the jump.
 - Jump height is dependent on button held down.
 - The player model will turn according to the resulting movement direction.
 - Jump buffering: Pressing jump slightly before landing will still cause a jump

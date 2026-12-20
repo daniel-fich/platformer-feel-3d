@@ -696,8 +696,10 @@ MonoBehaviour:
   jumpInputBufferTime: 0.1
   groundAcceleration: 10
   groundDeceleration: 70
-  aerialAcceleration: 10
-  aerialDeceleration: 20
+  jumpAcceleration: 15
+  aerialAcceleration: 4.5
+  aerialPassiveDeceleration: 5
+  aerialActiveDeceleration: 30
   traverseSpeed: 7
   traverseTurnSpeed: 2
   modelLookTurnSpeed: 15

@@ -92,3 +92,35 @@
         {
             //Gizmos.DrawLine(corner, _cinemachineController.trackingTarget.transform.position);
         }
+
+    private void AllignVelocityWithInputDirection()
+    {
+        Vector3 inputDirection = GetInputDirection();
+        
+        Vector3 currentTraverseVelocity = _rigidbody.linearVelocity;
+        currentTraverseVelocity.y = 0f;
+        float currentVelocityMagnitude = currentTraverseVelocity.magnitude;
+        
+        Quaternion targetVelocityRotation = Quaternion.LookRotation(inputDirection);
+        
+        Vector3 newVelocity = targetVelocityRotation * transform.forward * currentVelocityMagnitude;
+    }
+    
+    private float TraverseAxisTowards(float currentVelocity, float targetVelocity, float acceleration, float deceleration)
+        {
+            /*
+            if (currentVelocity != 0 && targetVelocity != 0 && !Utility.IsEqualSigns(currentVelocity, targetVelocity))
+            {
+                targetVelocity = 0;
+            }
+            */
+    
+            print(targetVelocity - currentVelocity < 0 ? "dec" : "acc");
+            //if (Mathf.Abs(targetVelocity) < Mathf.Abs(currentVelocity))
+            if (targetVelocity - currentVelocity < 0)
+            {
+                acceleration = deceleration;
+            }
+            
+            return Mathf.MoveTowards(currentVelocity, targetVelocity, acceleration * Time.fixedDeltaTime);
+        }
