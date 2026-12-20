@@ -37,6 +37,7 @@ public class Player : MonoBehaviour
     
     [Header("Other settings")]
     public float modelLookTurnSpeed = 10f;
+    public bool forceTraverseVelocity = true;
     
     private const float MinTraverseSpeed = .01f;
     
@@ -125,7 +126,7 @@ public class Player : MonoBehaviour
     private void EnterJumpTop()
     {
         float jumpDistY = transform.position.y - _jumpPosY;
-        //print($"Top dist y: {transform.position.y - _jumpPosY} - Speed: {_rigidbody.linearVelocity.y} - Max reached: {topDistY <= jumpDistY}");
+        print($"Top dist y: {transform.position.y - _jumpPosY} - Speed: {_rigidbody.linearVelocity.y} - Max reached: {topDistY <= jumpDistY}");
         
         SetYVelocity(topSpeed);
         _gravityMultiplier = topGravityMultiplier;
@@ -141,7 +142,7 @@ public class Player : MonoBehaviour
         _isJumping = false;
         _isJumpingUpward = false;
         
-        //print($"Max dist y: {_debugMaxJumpPosY - _jumpPosY}");
+        print($"Max dist y: {_debugMaxJumpPosY - _jumpPosY}");
     }
 
     private Vector3 GetInputDirection()
@@ -182,12 +183,14 @@ public class Player : MonoBehaviour
 
     private void UpdateCurrentHorizontalVelocity()
     {
+        if (!forceTraverseVelocity) return;
         _currentHorizontalVelocity = _rigidbody.linearVelocity;
         _currentHorizontalVelocity.y = 0f;
     }
 
     private void ApplyCurrentHorizontalVelocity()
     {
+        if (!forceTraverseVelocity) return;
         _rigidbody.linearVelocity = new Vector3(_currentHorizontalVelocity.x, _rigidbody.linearVelocity.y,
             _currentHorizontalVelocity.z);
     }

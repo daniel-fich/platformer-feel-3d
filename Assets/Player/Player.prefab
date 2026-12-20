@@ -236,7 +236,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2021384614223176701}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 3d91bef8a2151cab7b8c07b06cb2e63e, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -687,20 +687,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   upwardGravityMultiplier: 1.2
   jumpSpeed: 10
-  topGravityMultiplier: 2
-  topSpeed: 4
+  topGravityMultiplier: 1.7
+  topSpeed: 4.5
   downwardGravityMultiplier: 1.5
-  downwardSpeed: -4
-  minTopDistY: 0.7
-  topDistY: 2.6
+  downwardSpeed: -5
+  minTopDistY: 0.75
+  topDistY: 2.5
   jumpInputBufferTime: 0.1
-  groundAcceleration: 20
+  groundAcceleration: 10
   groundDeceleration: 70
   aerialAcceleration: 10
   aerialDeceleration: 20
   traverseSpeed: 7
   traverseTurnSpeed: 2
   modelLookTurnSpeed: 15
+  forceTraverseVelocity: 0
 --- !u!114 &6137819243895593571
 MonoBehaviour:
   m_ObjectHideFlags: 0
