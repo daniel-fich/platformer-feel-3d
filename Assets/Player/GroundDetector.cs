@@ -64,6 +64,4 @@ public class GroundDetector : MonoBehaviour
         }
         UpdateGroundedState();
     }
-    
-
 }

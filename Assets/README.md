@@ -14,7 +14,9 @@ The project is very code heavy and uses few outside libraries. The following lib
 - Cinemachine
 - TextMeshPro
 - InputSystem
-- (Universal render pipeline)
+- Universal Render Pipeline
+
+(`Cinemachine` is mainly used for the three ring orbit. Controller input, movement smoothing, decollision, etc. is implemented with code.)
 
 All the code is written by me. Various documentation, forum posts and YouTube tutorials have been supportive, but no major code blocks have been copied in. The following folders contains code I have written:
 - Camera
@@ -22,18 +24,22 @@ All the code is written by me. Various documentation, forum posts and YouTube tu
 - Misc
 - Utility
 
+The crux of the project is the code written in `Camera` and `Player`. `Utility` has helper functions and MonoBehaviours that support other code, and is potential general use for future projects. `Misc` has the logic for coins and winning the game, so it isn't important to the crux of the project.
+
+Tutorials used for implementing transparent player silhuette when player is behind objects
+- https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@12.0/manual/renderer-features/how-to-custom-effect-render-objects.html
+- https://www.fraculation.com/blog/overlapping-mesh-render
+
 ## Features
 ### Player
-- The player runs with L-stick or WASD
+- The player runs with L-stick or WASD. And jumps with `cross`/`B`/`A` or `circle`/`A`/`B` (`Playstation`/`Switch`/`Xbox`) or SPACE.
 - The run (also called ground traverse) has acceleration and deceleration. It will maintain the speed when turning without stopping.
 - Moving during a jump (aireal traverse) works differently than the ground traverse in terms of acceleration and deceleration.
 - Jump height is dependent on button held down.
-- The player model will turn according to movement direction.
+- The player model will turn according to the resulting movement direction.
 - Jump buffering: Pressing jump slightly before landing will still cause a jump
 - Coyote time: Jumping slightly after leaving a platform is possible
 
-Technical
-- The jump is split up into three parts: upward, top, downward. Each can be...
 ### Camera
 - Is manually turned (smoothly) around the player with R-stick or the mouse.
 - It's automatically turned to horizontal perpendicular player movement.
@@ -43,9 +49,10 @@ Technical
 - Avoids collisions
   - Let's objects go inbetween the player and camera.
   - On collision: the camera will be pulled forward, until there are no more collisions between the player and camera.
+- Player is visible with a transparent silhouette when behind objects
 
 ## Notes
-Camera collision avoidance not implemented because
+Why I implemented a custom camera Decollider instead of using the built-in Cinemachine Extensions.
 - `CinemachineDecollider`
   - Let's the camera go behind objects
   - Pulls the camera to the side on collision (Not what I want)
@@ -55,3 +62,6 @@ Camera collision avoidance not implemented because
 - My `CustomCinemachineDecollider`
   - Let's the camera go behind objects
   - Pulls the camera forward on collision
+
+## Major issue / bug
+The player stops mid-air when they jump and traverse into an object. Jumping up on a platform requires landing on it and not jumping straight into it.
