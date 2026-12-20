@@ -3300,7 +3300,7 @@ MonoBehaviour:
   lookLerpSpeed: {x: 9, y: 5}
   lookMovementInfluence: {x: 400, y: -200}
   minDistance: 1.1
-  maxDistance: Infinity
+  pullBackLerpSpeed: 5
 --- !u!114 &1980733815
 MonoBehaviour:
   m_ObjectHideFlags: 0

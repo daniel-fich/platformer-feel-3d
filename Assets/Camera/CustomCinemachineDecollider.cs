@@ -12,12 +12,14 @@ public class CustomCinemachineDecollider : MonoBehaviour
     private CinemachineController _cinemachineController;
 
     private bool _isPullCameraForward = false;
+
+    private const float MaxPossibleDistance = 5;
     
     private void Awake()
     {
         _cinemachineController = GetComponent<CinemachineController>();
     }
-    
+
     // If no collision: return float.PositiveInfinity and set _isPullCameraForward to false
     private float GetRayDistance() // TODO: make it a setter for better readability
     {
@@ -26,7 +28,7 @@ public class CustomCinemachineDecollider : MonoBehaviour
         
         LayerMask raycastMask = ~LayerMask.GetMask("Camera");
         
-        if (!Physics.SphereCast(origin, rayRadius, direction, out RaycastHit hit, 10, raycastMask))
+        if (!Physics.SphereCast(origin, rayRadius, direction, out RaycastHit hit, MaxPossibleDistance, raycastMask))
         {
             _isPullCameraForward = false;
             return float.PositiveInfinity;
@@ -43,7 +45,7 @@ public class CustomCinemachineDecollider : MonoBehaviour
 
         if (_isPullCameraForward)
         {
-            _cinemachineController.maxDistance = GetRayDistance();
+            _cinemachineController.currentMaxDistance = GetRayDistance();
         }
     }
     
@@ -62,7 +64,7 @@ public class CustomCinemachineDecollider : MonoBehaviour
         LayerMask raycastMask = ~LayerMask.GetMask("Camera");
         
         RaycastHit hit;
-        if (!Physics.SphereCast(origin, rayRadius, direction, out hit, 10, raycastMask)) return;
+        if (!Physics.SphereCast(origin, rayRadius, direction, out hit, MaxPossibleDistance, raycastMask)) return;
         
         //Gizmos.DrawSphere(hit.point, radius);
         Gizmos.DrawLine(origin, hit.point);

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public static class Utility
@@ -19,5 +20,12 @@ public static class Utility
     {
         return Mathf.MoveTowards(current, target, maxDelta) - current;
     }
+
+    // If a will increment in value, i.e. a < b then tPositive will be used. Otherwise, tNegative.
+    public static float Lerp(float a, float b, float tNegative, float tPositive)
+    {
+        return a < b ? Mathf.Lerp(a, b, tPositive) : Mathf.Lerp(a, b, tNegative);
+    }
+    
     // Physics //
 }

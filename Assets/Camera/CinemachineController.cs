@@ -14,7 +14,9 @@ public class CinemachineController : MonoBehaviour
     public Vector2 lookLerpSpeed = new Vector2(10, 5);
     public Vector2 lookMovementInfluence = new Vector2(350, 0);
     public float minDistance = 1.1f;
-    public float maxDistance = float.PositiveInfinity;
+    public float pullBackLerpSpeed = 10f;
+
+    [NonSerialized] public float currentMaxDistance = float.PositiveInfinity;
     
     private Vector2 _targetLookValue;
     private InputAction _lookAction;
@@ -65,16 +67,18 @@ public class CinemachineController : MonoBehaviour
     private void ClampDistance(float max)
     {
         max = Mathf.Clamp(max, minDistance, float.PositiveInfinity);
+
+        float targetValue = 1f;
         
         float distance = Vector3.Distance(trackingTarget.transform.position, transform.position);
         distance /= _orbitalFollow.RadialAxis.Value;
-        if (distance <= max)
+        if (max < distance)
         {
-            _orbitalFollow.RadialAxis.Value = 1f;
-            return;
+            targetValue = Mathf.Clamp(max / distance, 0f, 1f);
         }
-        
-        _orbitalFollow.RadialAxis.Value = max / distance;
+
+        _orbitalFollow.RadialAxis.Value = Utility.Lerp(_orbitalFollow.RadialAxis.Value, targetValue, 1f,
+            Time.deltaTime * pullBackLerpSpeed);
     }
     
     private void Update()
@@ -82,6 +86,6 @@ public class CinemachineController : MonoBehaviour
         Vector2 lookDelta = _lookAction.ReadValue<Vector2>() * lookSpeed;
         TurnCameraLook(lookDelta);
         UpdateCameraLook();
-        ClampDistance(maxDistance);
+        ClampDistance(currentMaxDistance);
     }
 }
