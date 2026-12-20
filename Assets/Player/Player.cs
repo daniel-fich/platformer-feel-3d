@@ -23,6 +23,10 @@ public class Player : MonoBehaviour
     
     public float jumpInputBufferTime = .1f;
     
+    [Header("Traverse settings")]
+    public float traverseSpeed = 7;
+    public float traverseTurnSpeed = 2; // Amount of 360 deg rotations per sec
+    
     [Header("Ground traverse acceleration settings")]
     public float groundAcceleration = 20;
     public float groundDeceleration = 70;
@@ -32,14 +36,8 @@ public class Player : MonoBehaviour
     public float aerialPassiveDeceleration = 50;
     public float aerialActiveDeceleration = 50;
     
-    [Header("Traverse settings")]
-    public float traverseSpeed = 7;
-    public float traverseTurnSpeed = 2; // Amount of 360 deg rotations per sec
-    //public float minTraverseRotationSpeed = 1000;
-    //public float maxTraverseRotationSpeed = 1;
-    
     [Header("Other settings")]
-    public float modelLookTurnSpeed = 10f;
+    //public float modelLookTurnSpeed = 15f;
     public bool forceTraverseVelocity = true;
     
     private const float MinTraverseSpeed = .01f;
