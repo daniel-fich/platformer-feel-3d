@@ -14,6 +14,7 @@ The project is very code heavy and uses few outside libraries. The following lib
 - Cinemachine
 - TextMeshPro
 - InputSystem
+- (Universal render pipeline)
 
 All the code is written by me. Various documentation, forum posts and YouTube tutorials have been supportive, but no major code blocks have been copied in. The following folders contains code I have written:
 - Camera
