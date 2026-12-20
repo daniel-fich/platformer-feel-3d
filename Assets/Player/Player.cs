@@ -261,9 +261,9 @@ public class Player : MonoBehaviour
 
     private void UpdateGroundPosition()
     {
-        IsGrounded = _groundDetector.IsGrounded;
+        IsGrounded = _groundDetector.IsColliding;
 
-        if (!_groundDetector.IsGrounded || _isJumpingUpward) return;
+        if (!_groundDetector.IsColliding || _isJumpingUpward) return;
 
         GroundPosition = transform.position;
     }

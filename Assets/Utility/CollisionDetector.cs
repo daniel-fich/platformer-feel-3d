@@ -7,7 +7,7 @@ public class CollisionDetector : MonoBehaviour
 
     private int _collisionCount;
     
-    private void UpdateCollision()
+    protected virtual void UpdateCollision()
     {
         IsColliding = _collisionCount != 0;
     }
