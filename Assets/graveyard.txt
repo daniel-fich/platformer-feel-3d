@@ -163,7 +163,7 @@
         }
 
 
-//Vector3 castEnd = origin + direction.normalized * hit.distance;
+        //Vector3 castEnd = origin + direction.normalized * hit.distance;
         //float distance = Vector3.Distance(origin, castEnd);
         
         //float distance = (origin + direction.normalized * hit.distance).magnitude;
