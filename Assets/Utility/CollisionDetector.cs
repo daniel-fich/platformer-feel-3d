@@ -13,7 +13,8 @@ public class CollisionDetector : MonoBehaviour
     protected virtual void UpdateCollision()
     {
         IsColliding = _colliders.Count != 0;
-        //print($"{name}: {_colliders.Count}");
+        if (transform.parent != null) print($"{transform.parent.name}/{name}: {_colliders.Count}");
+        else print($"{name}: {_colliders.Count}");
     }
 
     private void OnTriggerEnter(Collider other)
