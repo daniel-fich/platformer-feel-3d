@@ -161,3 +161,25 @@
             horizontalPosition.y = 0f;
             return horizontalPosition;
         }
+
+
+//Vector3 castEnd = origin + direction.normalized * hit.distance;
+        //float distance = Vector3.Distance(origin, castEnd);
+        
+        //float distance = (origin + direction.normalized * hit.distance).magnitude;
+        //float distance = Vector3.Distance()
+        
+        
+        //return distance;
+        
+        //Vector3 castEnd = origin + direction.normalized * hit.distance;
+        
+        //float distance = (origin + direction.normalized * hit.distance).magnitude;
+        //float distance = Vector3.Distance(origin, castEnd);
+        
+        //if (0.01 < Mathf.Abs(distance - hit.distance))
+        //    print($"nooooooooooooo {distance - hit.distance}");
+
+        float resDistance = Vector3.Distance(trackingTarget.transform.position, transform.position);
+        if (0.01 < Mathf.Abs(resDistance - max) && max != float.PositiveInfinity)
+            print($"{resDistance}, delta: {resDistance - max}");

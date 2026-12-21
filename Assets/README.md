@@ -50,6 +50,7 @@ Tutorials used for implementing transparent player silhuette when player is behi
 - Avoids collisions
   - Let's objects go inbetween the player and camera.
   - On collision: the camera will be pulled forward, until there are no more collisions between the player and camera.
+  - FYI: It's kinda broken
 - Player is visible with a transparent silhouette when behind objects
 
 ## Notes

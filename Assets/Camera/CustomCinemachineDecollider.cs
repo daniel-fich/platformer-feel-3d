@@ -13,7 +13,7 @@ public class CustomCinemachineDecollider : MonoBehaviour
 
     private bool _isPullCameraForward = false;
 
-    private const float MaxPossibleDistance = 5;
+    private const float MaxPossibleDistance = 15;
     
     private void Awake()
     {
@@ -63,12 +63,12 @@ public class CustomCinemachineDecollider : MonoBehaviour
         
         LayerMask raycastMask = ~LayerMask.GetMask("Camera");
         
-        RaycastHit hit;
-        if (!Physics.SphereCast(origin, rayRadius, direction, out hit, MaxPossibleDistance, raycastMask)) return;
+        if (!Physics.SphereCast(origin, rayRadius, direction, out RaycastHit hit, MaxPossibleDistance, raycastMask)) return;
         
         //Gizmos.DrawSphere(hit.point, radius);
         Gizmos.DrawLine(origin, hit.point);
         Gizmos.DrawLine(origin, origin + direction.normalized * hit.distance);
         Gizmos.DrawSphere(origin + direction.normalized * hit.distance, rayRadius);
+        Gizmos.DrawSphere(hit.point, 0.1f);
     }
 }
