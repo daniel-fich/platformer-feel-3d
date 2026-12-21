@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -17,21 +18,25 @@ public class GameManager : MonoBehaviour
 
     private TMPFader _textFader;
     private Timer _winScreenTimer;
-    
-    private int _currentCoinCount;
-    private int _totalCoinCount;
+
+    private readonly HashSet<Coin> _collectedCoins = new();
+    private readonly HashSet<Coin> _totalCoins = new();
+    //private int _currentCoinCount;
+    //private int _totalCoinCount;
 
     private bool _hasWon = false;
 
     public void RegisterCoin(Coin coin)
     {
-        _totalCoinCount++;
+        _totalCoins.Add(coin);
+        //_totalCoinCount++;
         UpdateCoinCount();
     }
 
     public void RegisterCollected(Coin coin)
     {
-        _currentCoinCount++;
+        _collectedCoins.Add(coin);
+        //_currentCoinCount++;
         UpdateCoinCount();
         CheckWin();
     }
@@ -58,7 +63,7 @@ public class GameManager : MonoBehaviour
 
     private void UpdateCoinCount()
     {
-        coinCountText.text = String.Format($"Coins: {_currentCoinCount} / {_totalCoinCount}");
+        coinCountText.text = String.Format($"Coins: {_collectedCoins.Count} / {_totalCoins.Count}");
         _textFader.isFadeIn = true;
         _textFader.isFadeOut = true;
     }
@@ -80,7 +85,7 @@ public class GameManager : MonoBehaviour
     
     private void CheckWin()
     {
-        if (_currentCoinCount < _totalCoinCount) return;
+        if (_collectedCoins.Count < _totalCoins.Count) return;
         Win();
     }
 }

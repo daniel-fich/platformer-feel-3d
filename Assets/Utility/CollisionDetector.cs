@@ -1,26 +1,30 @@
 using System;
+using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
 
 public class CollisionDetector : MonoBehaviour
 {
     public bool IsColliding { get; private set; } = false;
 
-    private int _collisionCount;
+    private readonly HashSet<Collider> _colliders = new();
+    
     
     protected virtual void UpdateCollision()
     {
-        IsColliding = _collisionCount != 0;
+        IsColliding = _colliders.Count != 0;
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        _collisionCount++;
+        _colliders.Add(other);
         UpdateCollision();
+        
     }
     
     private void OnTriggerExit(Collider other)
     {
-        _collisionCount--;
+        _colliders.Remove(other);
         UpdateCollision();
     }
 }

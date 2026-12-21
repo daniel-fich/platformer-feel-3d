@@ -126,8 +126,8 @@ public class Player : MonoBehaviour
 
     private void EnterJumpTop()
     {
-        float jumpDistY = transform.position.y - _jumpPosY;
-        print($"Top dist y: {transform.position.y - _jumpPosY} - Speed: {_rigidbody.linearVelocity.y} - Max reached: {topDistY <= jumpDistY}");
+        //float jumpDistY = transform.position.y - _jumpPosY;
+        //print($"Top dist y: {transform.position.y - _jumpPosY} - Speed: {_rigidbody.linearVelocity.y} - Max reached: {topDistY <= jumpDistY}");
         
         SetYVelocity(topSpeed);
         _gravityMultiplier = topGravityMultiplier;
@@ -143,7 +143,7 @@ public class Player : MonoBehaviour
         _isJumping = false;
         _isJumpingUpward = false;
         
-        print($"Max dist y: {_debugMaxJumpPosY - _jumpPosY}");
+        //print($"Max dist y: {_debugMaxJumpPosY - _jumpPosY}");
     }
 
     private Vector3 GetInputDirection()

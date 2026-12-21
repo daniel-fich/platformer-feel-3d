@@ -54,6 +54,9 @@ public class CameraPlayerTrackingTarget : MonoBehaviour
             float delta = player.transform.position.y - maxPosY;
             _currentVerticalTarget = player.GroundPosition.y + delta;
         }
+
+        //if (0.05 < player.GroundPosition.y - _currentVerticalTarget)
+        //print($"{player.GroundPosition.y}: {_currentVerticalTarget}");
     }
     private Vector3 GetVerticalPosition()
     {
