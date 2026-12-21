@@ -1,7 +1,7 @@
 # Project Platformer Feel
 By Daniel Fich
 
-A project / tech-showcase that focuses on making a very responsive 3D-platformer player- and camera controller. In other words: it focuses only on game feel without juice. Based on observations of Super Mario Odyssey and assumptions of how parts of it is implemented.
+A project / tech-showcase that focuses on making a very responsive 3D-platformer player- and camera controller. In other words: it focuses only on game feel without juice (no animations, sfx, particle effects, etc.). Based on observations of Super Mario Odyssey and assumptions of how parts of it is implemented.
 
 It's recommended and intended to play with a controller.
 
@@ -50,7 +50,6 @@ Tutorials used for implementing transparent player silhouette when player is beh
 - Avoids collisions
   - Lets objects go in between the player and camera.
   - On collision: the camera will be pulled forward, until there are no more collisions between the player and camera.
-  - FYI: It's kinda broken
 - Player is visible with a transparent silhouette when behind objects
 
 ## Notes
@@ -64,6 +63,3 @@ Why I implemented a custom camera Decollider instead of using the built-in Cinem
 - My `CustomCinemachineDecollider`
   - Lets the camera go behind objects
   - Pulls the camera forward on collision
-
-## Major issue / bug
-The player stops midair when they jump and traverse into an object. Jumping up on a platform requires landing on it and not jumping straight into it.
