@@ -1179,7 +1179,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 485462889}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Model Copy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1848,7 +1848,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   player: {fileID: 8229893648358180124}
   playerOffset: {x: 0, y: 0.75, z: 0}
-  horizontalLerpSpeed: 10
+  horizontalLerpSpeed: 8
   verticalLerpSpeed: 5
   verticalRangeMin: -0.25
   verticalRangeMax: 2.5
@@ -1879,7 +1879,7 @@ GameObject:
   - component: {fileID: 1035841403}
   - component: {fileID: 1035841405}
   - component: {fileID: 1035841404}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2250,7 +2250,7 @@ GameObject:
   - component: {fileID: 1150324496}
   - component: {fileID: 1150324498}
   - component: {fileID: 1150324497}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2564,7 +2564,7 @@ GameObject:
   - component: {fileID: 1286039743}
   - component: {fileID: 1286039745}
   - component: {fileID: 1286039744}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3409,7 +3409,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   trackingTarget: {fileID: 988902814}
   lookSpeed: {x: 110, y: 125}
-  lookLerpSpeed: {x: 9, y: 5}
+  lookLerpSpeed: {x: 6, y: 5}
   lookMovementInfluence: {x: 400, y: -200}
   minDistance: 1.1
   pullBackLerpSpeed: 5
@@ -3548,10 +3548,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4245995711405429054, guid: dec7b4cfeddfa506cabd138c2e731b0f, type: 3}
-      propertyPath: m_Interpolate
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7525822347346729376, guid: dec7b4cfeddfa506cabd138c2e731b0f, type: 3}
       propertyPath: m_Name
       value: Player

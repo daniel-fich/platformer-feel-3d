@@ -124,3 +124,40 @@
             
             return Mathf.MoveTowards(currentVelocity, targetVelocity, acceleration * Time.fixedDeltaTime);
         }
+    
+    ------------------------------------
+    [Header("Horizontal velocity settings")]
+    public float horizontalMaxSpeed = 7f;
+    public float horizontalMaxAcceleration = 50;
+    public float horizontalMaxDeceleration = 50;
+    
+    private Vector3 _horizontalVelocity;
+    
+    private InputAction _lookAction;
+    
+    _lookAction = InputSystem.actions.FindAction("Look");
+    
+    Vector2 lookDelta = _lookAction.ReadValue<Vector2>() * lookSpeed;
+    
+    // 
+    private Vector3 GetHorizontalPosition()
+        {
+            Vector3 targetHorizontalPosition = player.transform.position + playerOffset;
+    
+            Vector3 deltaPosition = targetHorizontalPosition - transform.position;
+            deltaPosition.y = 0f;
+            Vector3 targetVelocity = Utility.ClampMagnitude(deltaPosition, 0f, horizontalMaxSpeed);
+            
+            //Vector3 velocity = Time.deltaTime * deltaPosition;
+            
+            //Vector3 horizontalPosition = Vector3.Lerp(transform.position, targetHorizontalPosition,
+            //    Time.deltaTime * horizontalLerpSpeed);
+    
+            _horizontalVelocity = Utility.MoveHorizontalVelocityTowards(_horizontalVelocity, targetVelocity,
+                horizontalMaxAcceleration, horizontalMaxDeceleration, horizontalMaxDeceleration);
+            
+            Vector3 horizontalPosition = transform.position + Time.deltaTime * _horizontalVelocity;
+            
+            horizontalPosition.y = 0f;
+            return horizontalPosition;
+        }
