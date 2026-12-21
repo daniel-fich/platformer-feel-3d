@@ -13,6 +13,7 @@ public class CollisionDetector : MonoBehaviour
     protected virtual void UpdateCollision()
     {
         IsColliding = _colliders.Count != 0;
+        print($"{name}: {_colliders.Count}");
     }
 
     private void OnTriggerEnter(Collider other)

@@ -354,7 +354,7 @@ GameObject:
   - component: {fileID: 1357686607334854932}
   - component: {fileID: 4549357068540718146}
   - component: {fileID: 8149156173803794463}
-  m_Layer: 6
+  m_Layer: 10
   m_Name: GroundDetector
   m_TagString: Untagged
   m_Icon: {fileID: 0}
